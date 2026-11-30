@@ -1,0 +1,12 @@
+# Session handover (local-only, this machine): current state only, nothing durable
+HANDOVER.md
+
+# Knowledge graph cache (rebuilt by the graphify post-commit hook)
+graphify-out/
+
+# Public repo: product notes and plans are private. Canonical copies live in the vault
+# at Projects/claude-code-stack/
+PRODUCT.md
+docs/superpowers/plans/
+
+__pycache__/

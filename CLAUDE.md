@@ -1,0 +1,85 @@
+# Working in this repo
+
+`claude-code-stack` is the public parent repo for Aayush's Claude Code tools. It explains what the
+five tools are and how they connect, and it installs all of them with one command by cloning or
+pulling each tool's own repo and calling that tool's own installer. The design is in
+`docs/superpowers/specs/2026-11-30-claude-code-stack-design.md`.
+
+## Where things are written down
+
+| File | What it holds |
+| --- | --- |
+| `README.md` | What the stack is, what each tool does, how they connect, how to install. The repo is public, so this is the product |
+| `PRODUCT.md` | **Gitignored** (public repo). Who it is for, decisions, what is deferred and why. The canonical copy is in the vault at `Projects/claude-code-stack/PRODUCT.md` |
+| `CLAUDE.md` | This file. Auto-loaded every session |
+| `HANDOVER.md` | **Gitignored.** Current state only |
+| `docs/OPERATIONS.md` | Run, verify, CI, environment traps |
+| `docs/superpowers/specs/` | The design of one feature, written before building it. `YYYY-MM-DD-<feature>.md`. Tracked |
+| `docs/superpowers/plans/` | **Gitignored** (public repo). Task breakdowns. Canonical copies go in the vault |
+| a **code comment at the site** | A rule about specific code |
+| the **Obsidian vault** | A lesson that would change how I work on a *different* project |
+| nowhere | A dated narrative of what you did today. `git log` already holds it, in more detail |
+
+There is deliberately **no `DESIGN.md`**: there is no UI.
+
+## The handover
+
+`HANDOVER.md` is gitignored and lives on this machine only, so nothing durable may go in it. Before
+adding a line, ask whether it will still be true in a month. If yes, it belongs in a permanent doc
+or the vault. On FamilyRecipes the handover reached 1,365 lines, contradicted itself, and caused
+real wrong work.
+
+## Where knowledge goes
+
+A lesson has exactly one home, chosen by how far it reaches:
+
+- **A rule about specific code goes in a comment AT that code.** The most reliable form by a
+  distance: you cannot edit the function without reading the warning above it.
+- **A lesson that generalises goes in the vault**, phrased so it is useful on another project, with
+  this one as the example.
+- **Neither means it was not a lesson.**
+
+**Do not create a `LESSONS.md`.** It was tried on FamilyRecipes on 2026-09-27 and deleted the same
+day: every entry was already a third copy. Prefer a mechanical defence (a failing test, a CI job, a
+grep, an unavoidable comment) over a written one. The failure mode is not ignorance, it is not
+re-reading.
+
+## When Aayush says "update"
+
+"Update the docs", "update everything" or just "update" means **all of it, in this turn**:
+
+1. **The vault**, `C:\Users\aayus\Documents\Knowledge-Vault\Projects\claude-code-stack\`. Add what
+   this session learned that is worth keeping. Write the note to a file, then append it with:
+
+   ```bash
+   python ~/.claude/bin/vault-note.py claude-code-stack <scratchpad>/note.md
+   ```
+
+   Note content must never reach a command line, because a shell executes the backticks in it.
+   Keep the vault's `PRODUCT.md` in step with the local one.
+2. **Every doc in this repo**, not only the one already open.
+3. **The handover**, current-state numbers only.
+
+**Updating docs means making them TRUE, not just appending what shipped.** Correct or strike a stale
+claim where it sits, and cross-check every number against reality rather than trusting the file.
+
+## Project rules
+
+- **Verify:** `python -m unittest discover -s tests -v`, then `bash tests/test-install.sh` and
+  `./tests/test-install.ps1` (each runs the real installer against a temp HOME and asserts what
+  landed). CI runs them on Linux and Windows.
+- **Never copy a tool's code or install logic into this repo.** Clone or pull the tool and call its
+  own installer. A copy goes stale and competes with the original.
+- **`tools.txt` is the only list of tools.** Both installers read it; never add a second list.
+- **Never change a tool repo from here.** If a tool's installer needs a change, make it in that
+  repo.
+- **The installer never makes system changes** (sshd, Tailscale, WSL, sudo, elevation). Those stay
+  in each tool's own full setup, which the installer only names.
+- On Windows call `python`, not `python3`.
+
+## graphify
+
+This repo has a knowledge graph in `graphify-out/` (gitignored, kept fresh by the global post-commit
+hook). For codebase questions run `graphify query "<question>"`, `graphify path "A" "B"` or
+`graphify explain "X"` before grep. There is no `GRAPH_REPORT.md` (it needs a separate
+`graphify cluster-only .`); the graph alone is enough for query, path and explain.

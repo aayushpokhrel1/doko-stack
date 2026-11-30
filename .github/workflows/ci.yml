@@ -1,0 +1,57 @@
+name: CI
+
+# Each job runs the REAL installer against a throwaway HOME and clones the real tool repos, so a
+# change in any tool's installer that breaks the one-command install turns this red.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'   # weekly: the tools change without this repo changing
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Syntax-check the shell scripts
+        run: bash -n install.sh tests/test-install.sh
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Installer test
+        run: bash tests/test-install.sh
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Parse-check the PowerShell scripts
+        shell: powershell
+        run: |
+          $failed = $false
+          foreach ($f in @('install.ps1', 'tests/test-install.ps1')) {
+            $errs = $null; $toks = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$toks, [ref]$errs)
+            if ($errs.Count -gt 0) { Write-Host "::error file=$f::$($errs[0].Message)"; $failed = $true }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      # Windows PowerShell 5.1, the one every Windows machine has.
+      - name: Installer test (PowerShell)
+        shell: powershell
+        run: ./tests/test-install.ps1
+
+      - name: Installer test (Git Bash)
+        shell: bash
+        run: bash tests/test-install.sh

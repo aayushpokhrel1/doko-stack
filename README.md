@@ -1,0 +1,98 @@
+# claude-code-stack
+
+[![CI](https://github.com/aayushpokhrel1/claude-code-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/aayushpokhrel1/claude-code-stack/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Five tools that make Claude Code cheaper to run, better at remembering, reachable from a phone,
+sharper at design, and honest about what is in progress. One command installs them all.**
+
+Each tool is its own public repo with its own tests and installer. This repo shows how they fit
+together and installs the lot. It never copies a tool's code: it clones or pulls each tool and runs
+that tool's own installer.
+
+## The tools
+
+| Tool | What it does |
+| --- | --- |
+| [delegation-pipeline](https://github.com/aayushpokhrel1/delegation-pipeline) | Hands file-edit work to free or cheap models with `delegate "<task>"`, including `--verify` and `--commit`, so Claude's tokens go to the thinking. Its `/orchestrate` skill routes each task of a plan to one of those workers or to a Claude subagent |
+| [knowledge-pipeline](https://github.com/aayushpokhrel1/knowledge-pipeline) | One Obsidian vault for everything worth keeping, maintained by Claude through the claude-obsidian plugin, plus Graphify for code. Ships `vault-note.py` (appends a note by file path, never through a shell) and the `project-scaffold` skill that sets up a project's standard docs |
+| [continuation-pipeline](https://github.com/aayushpokhrel1/continuation-pipeline) | Drive the Claude Code session on your workstation from your phone, over a private Tailscale network with no open ports. SSH and tmux for full control, or a mobile app bridge |
+| [Design-Pipeline](https://github.com/aayushpokhrel1/Design-Pipeline) | `/design-pipeline` critiques a frontend's look and feel, then fixes it by calling impeccable, Emil Kowalski's skills and ui-ux-pro-max. It can hand the edits to the delegation pipeline |
+| [wipboard](https://github.com/aayushpokhrel1/wipboard) | A board of every repo's work in progress, read out of git instead of typed in, so it cannot go stale about activity. On [PyPI](https://pypi.org/project/wipboard/) |
+
+## How they connect
+
+```
+  Design-Pipeline, other skills  --- hand edits to ---->  delegation-pipeline
+
+  Design-Pipeline, any session   --- send lessons to -->  one vault (knowledge-pipeline)
+
+  wipboard, continuation-pipeline --- read ------------->  your folder of repos
+```
+
+- **Edits flow to the delegation pipeline.** Design-Pipeline and other skills hand well-specified
+  file edits to cheap workers rather than spending Claude tokens on them.
+- **Lessons flow to one vault.** Knowledge-Pipeline's `vault-note.py` and Design-Pipeline both
+  write what a session learned into the same Obsidian vault, so a lesson from one project is there
+  for the next.
+- **Two tools read the same folder of repos.** wipboard shows a row per repo, and Continuation's
+  `projectsDir` lets you pick any of them from your phone. That is why the tools stay separate
+  repos side by side in one folder, not merged into one.
+
+## Install
+
+Needs git, Python 3.11+, and either [uv](https://docs.astral.sh/uv/) or pipx (pip works as a last
+resort). [Claude Code](https://claude.com/claude-code) on PATH adds the plugin halves.
+
+```bash
+git clone https://github.com/aayushpokhrel1/claude-code-stack
+cd claude-code-stack && ./install.sh          # Linux, macOS, Git Bash
+```
+
+```powershell
+git clone https://github.com/aayushpokhrel1/claude-code-stack
+cd claude-code-stack; ./install.ps1           # Windows PowerShell
+```
+
+The tools go **next to this repo** by default. Pass a folder to put them elsewhere:
+`./install.sh ~/code` or `./install.ps1 -Dir C:\code`. A tool you already have there is found by its
+git remote, whatever its folder is called, and pulled instead of cloned again. Re-run any time to
+update.
+
+### What it installs
+
+The safe core of each tool: files under `~/.claude` and a user-level tool install. It never uses
+sudo or an elevated shell, and never touches SSH, Tailscale or WSL.
+
+| Tool | Installed by this repo |
+| --- | --- |
+| delegation-pipeline | `~/.claude/bin/delegate`, its config, and the `/delegate` and `/orchestrate` plugin |
+| knowledge-pipeline | the `project-scaffold` skill and `~/.claude/bin/vault-note.py` |
+| Design-Pipeline | the `design-pipeline` skill, linked so a `git pull` updates it |
+| wipboard | the `wipboard` command and the `/wipboard` plugin |
+| continuation-pipeline | cloned only (its setup changes system settings, see below) |
+
+One tool failing does not stop the others; the summary marks it and the installer exits non-zero.
+
+### Full setup, per tool
+
+The installer ends by printing this list with your own paths filled in.
+
+- **delegation-pipeline**: API keys for the paid backends (environment variables or
+  `~/.claude/delegate.config.json`), and OmniRoute running (`npx omniroute`) for the free
+  backend.
+- **knowledge-pipeline**: its `setup.sh` (Linux, macOS, WSL) or `setup.ps1` (Windows) installs
+  Graphify, clones claude-obsidian and builds the vault. On Windows the vault is written from WSL
+  and needs POSIX metadata on the mount; its README walks through it. Then install
+  [Obsidian](https://obsidian.md).
+- **continuation-pipeline**: Tailscale on the workstation and on the phone, then its `setup.sh`
+  (uses sudo) or `setup.ps1` from an elevated PowerShell, which install the SSH server and the `cc`
+  helper. The mobile app bridge is optional.
+- **Design-Pipeline**: the design skills it calls (impeccable, Emil Kowalski's skills,
+  ui-ux-pro-max). Its dependency report, printed during the install, lists what is missing.
+- **wipboard**: `wipboard init <folder>` to register your folder of repos. The phone Worker is
+  optional.
+
+## License
+
+MIT

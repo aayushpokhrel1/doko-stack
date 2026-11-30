@@ -1,0 +1,8 @@
+# The only list of tools. Both install.sh and install.ps1 read it.
+# <name> <git url>. The name picks the install function (install_<name> / Install-<Name>),
+# and is the folder a fresh clone goes into.
+delegation-pipeline https://github.com/aayushpokhrel1/delegation-pipeline.git
+knowledge-pipeline https://github.com/aayushpokhrel1/knowledge-pipeline.git
+design-pipeline https://github.com/aayushpokhrel1/Design-Pipeline.git
+wipboard https://github.com/aayushpokhrel1/wipboard.git
+continuation-pipeline https://github.com/aayushpokhrel1/continuation-pipeline.git
