@@ -2,16 +2,17 @@
 #
 #   ./install.ps1 [-Dir DIR]
 #
-# DIR is where the tools live, default: the folder that holds this repo. Each tool is found there
+# DIR is where the tools live, default: tools/ inside this repo (gitignored), so one folder holds
+# the whole stack and deleting it removes the lot. Each tool is found there
 # by its git remote (or cloned), pulled, and installed by ITS OWN installer: nothing here copies a
 # tool's code or install logic. Nothing here makes a system change either (no elevation, sshd,
 # Tailscale, WSL); those stay in each tool's full setup, which the summary names.
 #
 # $ErrorActionPreference is deliberately NOT 'Stop': one tool failing must never stop the others.
-param([string] $Dir = (Split-Path -Parent $PSScriptRoot))
+param([string] $Dir = (Join-Path $PSScriptRoot 'tools'))
 
 $Root = $PSScriptRoot
-if (-not $Dir) { $Dir = Split-Path -Parent $Root }
+if (-not $Dir) { $Dir = Join-Path $Root 'tools' }
 $ToolsFile = if ($env:CCS_TOOLS_FILE) { $env:CCS_TOOLS_FILE } else { Join-Path $Root 'tools.txt' }
 
 function Have-Command([string] $Name) {

@@ -37,7 +37,7 @@ that tool's own installer.
   for the next.
 - **Two tools read the same folder of repos.** wipboard shows a row per repo, and Continuation's
   `projectsDir` lets you pick any of them from your phone. That is why the tools stay separate
-  repos side by side in one folder, not merged into one.
+  repos, side by side in one folder, not merged into one.
 
 ## Install
 
@@ -54,10 +54,14 @@ git clone https://github.com/aayushpokhrel1/claude-code-stack
 cd claude-code-stack; ./install.ps1           # Windows PowerShell
 ```
 
-The tools go **next to this repo** by default. Pass a folder to put them elsewhere:
-`./install.sh ~/code` or `./install.ps1 -Dir C:\code`. A tool you already have there is found by its
-git remote, whatever its folder is called, and pulled instead of cloned again. Re-run any time to
-update.
+The tools go into **`tools/` inside this repo** by default (gitignored), so one folder holds the
+whole stack. Pass a folder to put them elsewhere: `./install.sh ~/code` or
+`./install.ps1 -Dir C:\code`. A tool you already have there is found by its git remote, whatever its
+folder is called, and pulled instead of cloned again. Re-run any time to update.
+
+**Keep the checkouts where they are.** The installed skills and the `delegate` launcher point into
+them, so moving or deleting that folder breaks them. If you move it, re-run the installer from the
+new place.
 
 ### What it installs
 
@@ -90,8 +94,8 @@ The installer ends by printing this list with your own paths filled in.
   helper. The mobile app bridge is optional.
 - **Design-Pipeline**: the design skills it calls (impeccable, Emil Kowalski's skills,
   ui-ux-pro-max). Its dependency report, printed during the install, lists what is missing.
-- **wipboard**: `wipboard init <folder>` to register your folder of repos. The phone Worker is
-  optional.
+- **wipboard**: `wipboard init <folder>` to register your folder of repos, plus the tools folder
+  (`tools/` by default) to see the five tools as rows. The phone Worker is optional.
 
 ## License
 

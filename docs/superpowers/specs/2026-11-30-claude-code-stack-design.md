@@ -21,8 +21,7 @@ one still needs for its full setup.
 
 - Copying any tool's code or install logic. The installer clones or pulls each tool and calls its own
   installer; a copy would go stale and compete with the original.
-- Submodules, a monorepo, or moving the repos into one folder (that breaks Design-Pipeline's junction
-  install, wipboard's per-repo rows and Continuation's projectsDir).
+- Submodules or a monorepo. The tools stay separate repos; they just live in one folder.
 - A `curl | bash` bootstrap. Clone-then-run is one line.
 
 ## Anti-goals
@@ -51,8 +50,10 @@ one still needs for its full setup.
 ./install.ps1 [-Dir DIR]
 ```
 
-`DIR` is where the tools live. It defaults to the parent of this repo's checkout, so the tools sit
-beside it, the way Aayush's Projects folder already works.
+`DIR` is where the tools live. It defaults to `tools/` inside this repo (gitignored), so one folder
+holds the whole stack and a new user's tools never spill into whatever folder they cloned into.
+(Changed on 2026-11-30 from "the folder that holds this repo"; Aayush's own five checkouts move
+into `tools/` too, by a one-off script outside the repo.)
 
 ### The tool list
 

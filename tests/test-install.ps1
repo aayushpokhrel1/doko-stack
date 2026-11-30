@@ -89,6 +89,16 @@ try {
   Check 'a failed tool exits non-zero' { $code -ne 0 }
   Check 'the failed tool is named'     { Select-String -Path $badLog -Pattern 'FAILED\s+bogus' -Quiet }
   Check 'the others still ran'         { Select-String -Path $badLog -Pattern 'ok\s+continuation-pipeline' -Quiet }
+
+  # No -Dir given: the tools go into tools\ inside the repo. Run from a sandbox copy of the repo so
+  # this never touches the real checkout's tools\.
+  $stack = Join-Path $Sandbox 'stack'
+  New-Item -ItemType Directory -Force -Path $stack | Out-Null
+  Copy-Item (Join-Path $Root 'install.ps1') $stack
+  'continuation-pipeline https://github.com/aayushpokhrel1/continuation-pipeline.git' | Set-Content -Path (Join-Path $stack 'tools.txt') -Encoding ascii
+  $env:CCS_TOOLS_FILE = $null
+  & $shell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $stack 'install.ps1') *> (Join-Path $Sandbox 'default.log')
+  Check 'default Dir is tools\ in the repo' { Test-Path (Join-Path $stack 'tools\continuation-pipeline\.git') }
 } finally {
   foreach ($k in $saved.Keys) { [Environment]::SetEnvironmentVariable($k, $saved[$k]) }
   # Junctions inside the sandbox point back into the cloned repos; deleting the whole tree is

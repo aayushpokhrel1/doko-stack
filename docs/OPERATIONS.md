@@ -7,7 +7,7 @@
 ./install.ps1 [-Dir DIR]    # Windows PowerShell 5.1 or 7
 ```
 
-`DIR` defaults to the folder that holds this repo. The tool list is `tools.txt`; `CCS_TOOLS_FILE`
+`DIR` defaults to `tools/` inside this repo (gitignored). The tool list is `tools.txt`; `CCS_TOOLS_FILE`
 points both installers at another list (the tests use it to feed in a broken entry).
 
 ## Verify

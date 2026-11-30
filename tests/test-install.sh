@@ -62,4 +62,12 @@ check "a failed tool exits non-zero" "[ $code -ne 0 ]"
 check "the failed tool is named"     "grep -q 'FAILED *bogus' '$SANDBOX/bad.log'"
 check "the others still ran"         "grep -q 'ok *continuation-pipeline' '$SANDBOX/bad.log'"
 
+# No DIR given: the tools go into tools/ inside the repo. Run from a sandbox copy of the repo so
+# this never touches the real checkout's tools/.
+mkdir -p "$SANDBOX/stack"
+cp "$ROOT/install.sh" "$SANDBOX/stack/"
+printf 'continuation-pipeline https://github.com/aayushpokhrel1/continuation-pipeline.git\n' > "$SANDBOX/stack/tools.txt"
+bash "$SANDBOX/stack/install.sh" > "$SANDBOX/default.log" 2>&1
+check "default DIR is tools/ in the repo" "[ -d '$SANDBOX/stack/tools/continuation-pipeline/.git' ]"
+
 [ "$fails" -eq 0 ] && echo "all checks passed" || { echo "$fails check(s) failed"; exit 1; }

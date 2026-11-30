@@ -4,14 +4,15 @@
 #
 #   ./install.sh [DIR]
 #
-# DIR is where the tools live, default: the folder that holds this repo. Each tool is found there
+# DIR is where the tools live, default: tools/ inside this repo (gitignored), so one folder holds
+# the whole stack and deleting it removes the lot. Each tool is found there
 # by its git remote (or cloned), pulled, and installed by ITS OWN installer: nothing here copies a
 # tool's code or install logic. Nothing here makes a system change either (no sudo, sshd,
 # Tailscale, WSL); those stay in each tool's full setup, which the summary names.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DIR="${1:-$(dirname "$ROOT")}"
+DIR="${1:-$ROOT/tools}"
 TOOLS_FILE="${CCS_TOOLS_FILE:-$ROOT/tools.txt}"
 
 have() { command -v "$1" >/dev/null 2>&1; }

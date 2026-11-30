@@ -10,3 +10,6 @@ PRODUCT.md
 docs/superpowers/plans/
 
 __pycache__/
+
+# Where the installer puts the tools by default. Each is its own repo.
+tools/
