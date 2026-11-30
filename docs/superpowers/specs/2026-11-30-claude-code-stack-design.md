@@ -65,7 +65,8 @@ step.
 For each tool:
 
 1. Look in DIR's immediate subfolders for a git checkout whose `origin` URL matches the tool's,
-   compared case-insensitively and ignoring a trailing `.git` and `/`. Local folder names differ from
+   both reduced to lowercase `owner/repo` so the https and SSH (`git@github.com:owner/repo`) forms,
+   any case, with or without `.git` or a trailing `/`, all match. Local folder names differ from
    repo names ("Delegation Pipeline"), so matching on the name would clone a duplicate.
 2. Found: `git pull --ff-only`. A pull that fails (local changes, diverged) is a warning, and the
    install runs on the checkout as it is.
