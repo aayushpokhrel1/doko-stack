@@ -1,0 +1,3 @@
+# LF everywhere: a CRLF install.sh breaks bash, and a CRLF tools.txt leaves a carriage return on
+# every URL bash reads from it. PowerShell reads LF files fine.
+* text=auto eol=lf
