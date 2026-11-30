@@ -1,16 +1,17 @@
 # Working in this repo
 
-`claude-code-stack` is the public parent repo for Aayush's Claude Code tools. It explains what the
+**Doko** (repo `doko-stack`, formerly claude-code-stack) is the public parent repo for Aayush's
+Claude Code tools. It explains what the
 five tools are and how they connect, and it installs all of them with one command by cloning or
 pulling each tool's own repo and calling that tool's own installer. The design is in
-`docs/superpowers/specs/2026-11-30-claude-code-stack-design.md`.
+`docs/superpowers/specs/2026-11-30-doko-stack-design.md`.
 
 ## Where things are written down
 
 | File | What it holds |
 | --- | --- |
 | `README.md` | What the stack is, what each tool does, how they connect, how to install. The repo is public, so this is the product |
-| `PRODUCT.md` | **Gitignored** (public repo). Who it is for, decisions, what is deferred and why. The canonical copy is in the vault at `Projects/claude-code-stack/PRODUCT.md` |
+| `PRODUCT.md` | **Gitignored** (public repo). Who it is for, decisions, what is deferred and why. The canonical copy is in the vault at `Projects/doko-stack/PRODUCT.md` |
 | `CLAUDE.md` | This file. Auto-loaded every session |
 | `HANDOVER.md` | **Gitignored.** Current state only |
 | `docs/OPERATIONS.md` | Run, verify, CI, environment traps |
@@ -48,11 +49,11 @@ re-reading.
 
 "Update the docs", "update everything" or just "update" means **all of it, in this turn**:
 
-1. **The vault**, `C:\Users\aayus\Documents\Knowledge-Vault\Projects\claude-code-stack\`. Add what
+1. **The vault**, `C:\Users\aayus\Documents\Knowledge-Vault\Projects\doko-stack\`. Add what
    this session learned that is worth keeping. Write the note to a file, then append it with:
 
    ```bash
-   python ~/.claude/bin/vault-note.py claude-code-stack <scratchpad>/note.md
+   python ~/.claude/bin/vault-note.py doko-stack <scratchpad>/note.md
    ```
 
    Note content must never reach a command line, because a shell executes the backticks in it.
@@ -64,6 +65,12 @@ re-reading.
 claim where it sits, and cross-check every number against reality rather than trusting the file.
 
 ## Project rules
+
+- **The name is "Doko" to read and `doko-stack` in anything technical.** Never ship a package,
+  command or env var named plain `doko`: it is taken on PyPI and npm and by an existing CLI. Keep
+  "Claude" out of names (Anthropic's trademark); "for Claude Code" in a description is fine. Until
+  the IP assignment is signed, don't write that Enamel Vault LLC owns the tools and don't touch the
+  LICENSE copyright line. PRODUCT.md has the why.
 
 - **Verify:** `python -m unittest discover -s tests -v`, then `bash tests/test-install.sh` and
   `./tests/test-install.ps1` (each runs the real installer against a temp HOME and asserts what

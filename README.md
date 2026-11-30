@@ -1,6 +1,8 @@
-# claude-code-stack
+# Doko
 
-[![CI](https://github.com/aayushpokhrel1/claude-code-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/aayushpokhrel1/claude-code-stack/actions/workflows/ci.yml)
+*A doko is the Nepali carrying basket. This one carries a stack of tools for Claude Code.*
+
+[![CI](https://github.com/aayushpokhrel1/doko-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/aayushpokhrel1/doko-stack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Five tools that make Claude Code cheaper to run, better at remembering, reachable from a phone,
@@ -46,13 +48,13 @@ Needs git, Python 3.11+, and either [uv](https://docs.astral.sh/uv/) or pipx (pi
 resort). [Claude Code](https://claude.com/claude-code) on PATH adds the plugin halves.
 
 ```bash
-git clone https://github.com/aayushpokhrel1/claude-code-stack
-cd claude-code-stack && ./install.sh          # Linux, macOS, Git Bash
+git clone https://github.com/aayushpokhrel1/doko-stack
+cd doko-stack && ./install.sh          # Linux, macOS, Git Bash
 ```
 
 ```powershell
-git clone https://github.com/aayushpokhrel1/claude-code-stack
-cd claude-code-stack; ./install.ps1           # Windows PowerShell
+git clone https://github.com/aayushpokhrel1/doko-stack
+cd doko-stack; ./install.ps1           # Windows PowerShell
 ```
 
 The tools go into **`tools/` inside this repo** by default (gitignored), so one folder holds the

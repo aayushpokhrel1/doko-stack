@@ -15,7 +15,7 @@ $Root = $PSScriptRoot
 
 # Tells a tool's own installer it runs under this one, so it can skip steps this script does
 # next (delegation-pipeline's "now install the plugin" lines).
-$env:CLAUDE_CODE_STACK = '1'
+$env:DOKO_STACK = '1'
 
 # Every tool's output goes through `| Out-Host`, and PowerShell 5.1 decodes a native command's
 # piped output with the console's OEM code page, so the claude CLI's UTF-8 ellipsis and tick
@@ -222,5 +222,5 @@ foreach ($r in $results) {
 
 try { [Console]::OutputEncoding = $savedEncoding } catch { }
 # Run as ./install.ps1 the script shares the caller's process, so the marker would outlive it.
-Remove-Item Env:\CLAUDE_CODE_STACK -ErrorAction SilentlyContinue
+Remove-Item Env:\DOKO_STACK -ErrorAction SilentlyContinue
 exit $failed

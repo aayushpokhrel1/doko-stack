@@ -13,7 +13,7 @@ set -u
 
 # Tells a tool's own installer it runs under this one, so it can skip steps this script does
 # next (delegation-pipeline's "now install the plugin" lines).
-export CLAUDE_CODE_STACK=1
+export DOKO_STACK=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DIR="${1:-$ROOT/tools}"

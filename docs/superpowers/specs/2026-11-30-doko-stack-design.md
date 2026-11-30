@@ -1,4 +1,4 @@
-# claude-code-stack: design
+# doko-stack: design
 
 Approved by Aayush on 2026-11-30.
 

@@ -53,7 +53,7 @@ check "continuation cloned"      "[ -d '$DIR/continuation-pipeline/.git' ]"
 check "wipboard runs"            "'$HOME/.local/bin/wipboard' --help >/dev/null 2>&1"
 check "plugins installed"        "grep -q 'plugin install delegation-pipeline' '$SANDBOX/claude.log' && grep -q 'plugin install wipboard@wipboard' '$SANDBOX/claude.log'"
 check "summary names full setup" "grep -q 'Full setup' '$SANDBOX/run2.log'"
-# delegation-pipeline skips its "install the plugin yourself" lines under CLAUDE_CODE_STACK.
+# delegation-pipeline skips its "install the plugin yourself" lines under DOKO_STACK.
 check "no duplicate plugin hint"  "! grep -q 'install the plugin:' '$SANDBOX/run2.log'"
 
 # One broken tool: reported, the rest still run, and the exit code says so.
