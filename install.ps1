@@ -62,7 +62,10 @@ function Install-Plugin([string] $Marketplace, [string] $Plugin) {
     Write-Host "    claude not on PATH; skipped the plugin. Later: claude plugin marketplace add $Marketplace; claude plugin install $Plugin"
     return
   }
-  & claude plugin marketplace add $Marketplace   # fails when already added; ignored on purpose
+  # Fails when already added, or when settings.json registers it from a local folder (a
+  # dev checkout). Both are fine, so it is silenced like install.sh does; the install below
+  # is the step that reports.
+  & claude plugin marketplace add $Marketplace *> $null
   & claude plugin install $Plugin
   if ($LASTEXITCODE -ne 0) { Write-Warn "plugin $Plugin did not install; run: claude plugin install $Plugin" }
 }
