@@ -35,9 +35,9 @@ that tool's own installer.
 - **Lessons flow to one vault.** Knowledge-Pipeline's `vault-note.py` and Design-Pipeline both
   write what a session learned into the same Obsidian vault, so a lesson from one project is there
   for the next.
-- **Two tools read the same folder of repos.** wipboard shows a row per repo, and Continuation's
-  `projectsDir` lets you pick any of them from your phone. That is why the tools stay separate
-  repos, side by side in one folder, not merged into one.
+- **Two tools read your repos.** wipboard shows a row per repo, and Continuation lets you pick any
+  of them from your phone. That is why the tools stay separate repos, side by side in one folder,
+  not merged into one.
 
 ## Install
 
