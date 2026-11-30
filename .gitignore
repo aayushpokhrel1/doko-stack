@@ -11,5 +11,8 @@ docs/superpowers/plans/
 
 __pycache__/
 
+# Design-hook state. No UI here, and its only rules silence graphify-out/ (itself ignored)
+.impeccable/
+
 # Where the installer puts the tools by default. Each is its own repo.
 tools/
