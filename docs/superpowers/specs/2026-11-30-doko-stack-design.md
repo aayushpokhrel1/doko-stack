@@ -52,8 +52,7 @@ one still needs for its full setup.
 
 `DIR` is where the tools live. It defaults to `tools/` inside this repo (gitignored), so one folder
 holds the whole stack and a new user's tools never spill into whatever folder they cloned into.
-(Changed on 2026-11-30 from "the folder that holds this repo"; Aayush's own five checkouts move
-into `tools/` too, by a one-off script outside the repo.)
+(Changed on 2026-11-30 from "the folder that holds this repo".)
 
 ### The tool list
 
@@ -77,11 +76,14 @@ For each tool:
 
 | Tool | What the installer runs | What lands |
 | --- | --- | --- |
-| delegation-pipeline | its `install.sh` / `install.ps1`; then, if `claude` is on PATH, `claude plugin marketplace add aayushpokhrel1/delegation-pipeline` and `claude plugin install delegation-pipeline` | `~/.claude/bin/delegate`, `~/.claude/delegate.config.json`, and the `/delegate` and `/orchestrate` plugin |
+| delegation-pipeline | its `install.sh` / `install.ps1`; then, if `claude` is on PATH, `claude plugin marketplace add aayushpokhrel1/delegation-pipeline` (skipped when `claude plugin marketplace list` already has it) and `claude plugin install delegation-pipeline` | `~/.claude/bin/delegate`, `~/.claude/delegate.config.json`, and the `/delegate` and `/orchestrate` plugin |
 | knowledge-pipeline | sources `scripts/install-scaffold.sh` and calls `install_project_scaffold` (PowerShell: dot-sources `scripts/install-scaffold.ps1` and calls `Install-ProjectScaffold`) | the `project-scaffold` skill and command, `~/.claude/bin/vault-note.py`, `~/.claude/project-scaffold.config.json` |
 | design-pipeline | its `scripts/install.sh` / `scripts/install.ps1` | the `design-pipeline` skill linked into `~/.claude/skills/`, plus its dependency report |
-| wipboard | `uv tool install wipboard`, else `pipx install wipboard`, else `python -m pip install --user wipboard`; then, if `claude` is on PATH, `claude plugin marketplace add aayushpokhrel1/wipboard` and `claude plugin install wipboard@wipboard` | the `wipboard` command and the `/wipboard` plugin |
+| wipboard | `uv tool install wipboard`, else `pipx install wipboard`, else `python -m pip install --user wipboard`; then, if `claude` is on PATH, `claude plugin marketplace add aayushpokhrel1/wipboard` (skipped when already registered) and `claude plugin install wipboard@wipboard` | the `wipboard` command and the `/wipboard` plugin |
 | continuation-pipeline | clone or pull only | the checkout; its setup is named in the summary, not run |
+
+Both installers set `DOKO_STACK=1` for the run. delegation-pipeline's own installer reads it and
+skips its "now install the plugin yourself" lines, since the step above does exactly that.
 
 ### Failures
 
@@ -98,7 +100,8 @@ One block per tool: installed or failed, then what its full setup still needs.
   the vault (on Windows, WSL with POSIX metadata on the mount), plus Obsidian itself.
 - **continuation-pipeline**: Tailscale on the workstation and the phone, then its `setup.sh` (sudo)
   or `setup.ps1` (elevated). The app-path bridge is optional.
-- **design-pipeline**: the design skills its dependency report lists as missing.
+- **design-pipeline**: nothing if its dependency check said ok on every line; each `MISSING`
+  line names the upstream repo to install that skill from.
 - **wipboard**: `wipboard init <DIR>` to register the folder of repos. The phone Worker is optional.
 
 ### README
@@ -111,8 +114,9 @@ command; the same "full setup" list as the summary.
 GitHub Actions, `ubuntu-latest` and `windows-latest`. Each job points HOME (and USERPROFILE on
 Windows) at a temp folder, runs the installer into a temp DIR, then asserts:
 `~/.claude/bin/delegate`, `~/.claude/skills/project-scaffold`, `~/.claude/bin/vault-note.py`,
-`~/.claude/skills/design-pipeline`, and a runnable `wipboard`. CI has no `claude`, so the plugin step
-is skipped there and that skip is the expected path. The handover budget test runs too.
+`~/.claude/skills/design-pipeline`, and a runnable `wipboard`. A fake `claude` on PATH records the
+plugin commands, so the plugin step runs and the test asserts both `plugin install` calls, and that
+delegation-pipeline's plugin hint is not printed twice. The handover budget test runs too.
 
 ## Left to the builder
 

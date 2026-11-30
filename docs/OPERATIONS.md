@@ -38,7 +38,7 @@ change without this repo changing, and a tool's installer change can break this 
 - **uv and pipx ignore `HOME` on Windows.** The tests set `UV_TOOL_DIR`, `UV_TOOL_BIN_DIR`,
   `PIPX_HOME` and `PIPX_BIN_DIR` into the sandbox, or a test run installs wipboard into the real
   profile and a stale real install can make the check pass.
-- **Folder names are not repo names.** Local checkouts are called things like "Delegation Pipeline".
+- **Folder names are not repo names.** A local checkout can be called anything ("Delegation Pipeline").
   The installers match a checkout by its `origin` remote, reduced to lowercase `owner/repo` so the
   https and SSH forms match, never by folder name.
 - **The bash loop reads `tools.txt` on fd 3.** On stdin, `git`, `uv` and `claude` inside the loop
