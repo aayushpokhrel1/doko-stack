@@ -96,4 +96,6 @@ try {
   Remove-Item -Recurse -Force $Sandbox -ErrorAction SilentlyContinue
 }
 
-if ($fails -eq 0) { Write-Host 'all checks passed' } else { Write-Host "$fails check(s) failed"; exit 1 }
+# Explicit exit 0: GitHub's pwsh/powershell wrapper exits with $LASTEXITCODE, which here is left
+# at 1 by the deliberately broken installer run above, so a green test would report red.
+if ($fails -eq 0) { Write-Host 'all checks passed'; exit 0 } else { Write-Host "$fails check(s) failed"; exit 1 }
