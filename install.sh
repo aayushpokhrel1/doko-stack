@@ -11,6 +11,10 @@
 # Tailscale, WSL); those stay in each tool's full setup, which the summary names.
 set -u
 
+# Tells a tool's own installer it runs under this one, so it can skip steps this script does
+# next (delegation-pipeline's "now install the plugin" lines).
+export CLAUDE_CODE_STACK=1
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DIR="${1:-$ROOT/tools}"
 TOOLS_FILE="${CCS_TOOLS_FILE:-$ROOT/tools.txt}"
@@ -91,7 +95,7 @@ full_setup() {
                          echo "    and OmniRoute running for the free backend: npx omniroute" ;;
     knowledge-pipeline)  echo "    Graphify, claude-obsidian and the vault: bash \"$2/setup.sh\" (Linux, macOS, WSL)"
                          echo "    or ./setup.ps1 on Windows (needs WSL with metadata on the mount). Then Obsidian: https://obsidian.md" ;;
-    design-pipeline)     echo "    the design skills its dependency report above lists as missing" ;;
+    design-pipeline)     echo "    nothing if its dependency check above said ok on every line; each MISSING line names where to get that skill" ;;
     wipboard)            echo "    register your folder of repos: wipboard init \"$DIR\". The phone Worker is optional" ;;
     continuation-pipeline) echo "    Tailscale on this machine and your phone, then: \"$2/setup.sh\" (uses sudo)"
                            echo "    or setup.ps1 from an elevated PowerShell. The app-path bridge is optional" ;;

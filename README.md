@@ -4,7 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Five tools that make Claude Code cheaper to run, better at remembering, reachable from a phone,
-sharper at design, and honest about what is in progress. One command installs them all.**
+sharper at design, and honest about what is in progress. One command installs the core of all
+five, and ends with a list of what each still needs from you.**
 
 Each tool is its own public repo with its own tests and installer. This repo shows how they fit
 together and installs the lot. It never copies a tool's code: it clones or pulls each tool and runs
@@ -93,7 +94,8 @@ The installer ends by printing this list with your own paths filled in.
   (uses sudo) or `setup.ps1` from an elevated PowerShell, which install the SSH server and the `cc`
   helper. The mobile app bridge is optional.
 - **Design-Pipeline**: the design skills it calls (impeccable, Emil Kowalski's skills,
-  ui-ux-pro-max). Its dependency report, printed during the install, lists what is missing.
+  ui-ux-pro-max). Its dependency check, printed during the install, marks each missing one and
+  names the repo to install it from.
 - **wipboard**: `wipboard init <folder>` to register your folder of repos, plus the tools folder
   (`tools/` by default) to see the five tools as rows. The phone Worker is optional.
 

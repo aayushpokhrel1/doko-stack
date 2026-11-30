@@ -77,6 +77,8 @@ try {
     $l -match 'plugin install delegation-pipeline' -and $l -match 'plugin install wipboard@wipboard'
   }
   Check 'summary names full setup' { Select-String -Path (Join-Path $Sandbox 'run2.log') -Pattern 'Full setup' -Quiet }
+  # delegation-pipeline skips its "install the plugin yourself" lines under CLAUDE_CODE_STACK.
+  Check 'no duplicate plugin hint' { -not (Select-String -Path (Join-Path $Sandbox 'run2.log') -Pattern 'install the plugin:' -Quiet) }
 
   # One broken tool: reported, the rest still run, and the exit code says so.
   $tools = Join-Path $Sandbox 'tools.txt'

@@ -12,6 +12,18 @@
 param([string] $Dir = (Join-Path $PSScriptRoot 'tools'))
 
 $Root = $PSScriptRoot
+
+# Tells a tool's own installer it runs under this one, so it can skip steps this script does
+# next (delegation-pipeline's "now install the plugin" lines).
+$env:CLAUDE_CODE_STACK = '1'
+
+# Every tool's output goes through `| Out-Host`, and PowerShell 5.1 decodes a native command's
+# piped output with the console's OEM code page, so the claude CLI's UTF-8 ellipsis and tick
+# arrived as three-character garbage. Decode as UTF-8 for this run, and put the console back before
+# exiting. The try: a host with no console (some CI runners) throws on the setter, and then nothing
+# needs fixing. (Keep this file ASCII: 5.1 reads a BOM-less script as ANSI.)
+$savedEncoding = [Console]::OutputEncoding
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 if (-not $Dir) { $Dir = Join-Path $Root 'tools' }
 $ToolsFile = if ($env:CCS_TOOLS_FILE) { $env:CCS_TOOLS_FILE } else { Join-Path $Root 'tools.txt' }
 
@@ -129,7 +141,7 @@ function Get-FullSetup([string] $Name, [string] $Path) {
       "    Graphify, claude-obsidian and the vault: & `"$Path\setup.ps1`" (needs WSL with metadata on the mount),"
       '    then Obsidian: https://obsidian.md'
     }
-    'design-pipeline' { '    the design skills its dependency report above lists as missing' }
+    'design-pipeline' { '    nothing if its dependency check above said ok on every line; each MISSING line names where to get that skill' }
     'wipboard' {
       "    register your folder of repos: wipboard init `"$Dir`". The phone Worker is optional"
     }
@@ -208,4 +220,7 @@ foreach ($r in $results) {
   }
 }
 
+try { [Console]::OutputEncoding = $savedEncoding } catch { }
+# Run as ./install.ps1 the script shares the caller's process, so the marker would outlive it.
+Remove-Item Env:\CLAUDE_CODE_STACK -ErrorAction SilentlyContinue
 exit $failed
