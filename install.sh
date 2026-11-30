@@ -43,7 +43,12 @@ plugin() {
     echo "    claude not on PATH; skipped the plugin. Later: claude plugin marketplace add $1 && claude plugin install $2"
     return 0
   fi
-  claude plugin marketplace add "$1" >/dev/null 2>&1 || true   # fails when already added
+  # Add only when missing: re-adding a registered marketplace fails, and when settings.json
+  # registers it from a local folder (a dev checkout) the GitHub add is refused outright.
+  # The marketplace name is the repo part of owner/repo.
+  if ! claude plugin marketplace list --json 2>/dev/null | grep -q "\"name\": *\"${1##*/}\""; then
+    claude plugin marketplace add "$1" || warn "marketplace $1 did not add; run: claude plugin marketplace add $1"
+  fi
   claude plugin install "$2" || warn "plugin $2 did not install; run: claude plugin install $2"
 }
 

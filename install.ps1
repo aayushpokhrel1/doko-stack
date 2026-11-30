@@ -62,10 +62,15 @@ function Install-Plugin([string] $Marketplace, [string] $Plugin) {
     Write-Host "    claude not on PATH; skipped the plugin. Later: claude plugin marketplace add $Marketplace; claude plugin install $Plugin"
     return
   }
-  # Fails when already added, or when settings.json registers it from a local folder (a
-  # dev checkout). Both are fine, so it is silenced like install.sh does; the install below
-  # is the step that reports.
-  & claude plugin marketplace add $Marketplace *> $null
+  # Add only when missing: re-adding a registered marketplace fails, and when settings.json
+  # registers it from a local folder (a dev checkout) the GitHub add is refused outright.
+  # The marketplace name is the repo part of owner/repo.
+  $name = $Marketplace.Split('/')[-1]
+  $known = & claude plugin marketplace list --json 2>$null | Out-String
+  if ($known -notmatch ('"name":\s*"' + [regex]::Escape($name) + '"')) {
+    & claude plugin marketplace add $Marketplace
+    if ($LASTEXITCODE -ne 0) { Write-Warn "marketplace $Marketplace did not add; run: claude plugin marketplace add $Marketplace" }
+  }
   & claude plugin install $Plugin
   if ($LASTEXITCODE -ne 0) { Write-Warn "plugin $Plugin did not install; run: claude plugin install $Plugin" }
 }
