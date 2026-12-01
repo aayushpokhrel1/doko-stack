@@ -68,9 +68,11 @@ claim where it sits, and cross-check every number against reality rather than tr
 
 - **The name is "Doko" to read and `doko-stack` in anything technical.** Never ship a package,
   command or env var named plain `doko`: it is taken on PyPI and npm and by an existing CLI. Keep
-  "Claude" out of names (Anthropic's trademark); "for Claude Code" in a description is fine. Until
-  the IP assignment is signed, don't write that Enamel Vault LLC owns the tools and don't touch the
-  LICENSE copyright line. PRODUCT.md has the why.
+  "Claude" out of names (Anthropic's trademark); "for Claude Code" in a description is fine.
+  Enamel Vault LLC owns all six repos (IP assignment signed 2026-11-30), and every LICENSE says
+  "Copyright (c) 2026 Enamel Vault LLC" under MIT. Doko is a product name of Enamel Vault LLC,
+  never the business itself: copyright, README footers and any seller name say "Enamel Vault
+  LLC", or Doko would need an Ohio trade name filing. PRODUCT.md has the why.
 
 - **Verify:** `python -m unittest discover -s tests -v`, then `bash tests/test-install.sh` and
   `./tests/test-install.ps1` (each runs the real installer against a temp HOME and asserts what
