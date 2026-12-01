@@ -70,7 +70,7 @@ claim where it sits, and cross-check every number against reality rather than tr
   command or env var named plain `doko`: it is taken on PyPI and npm and by an existing CLI. Keep
   "Claude" out of names (Anthropic's trademark); "for Claude Code" in a description is fine.
   Enamel Vault LLC owns all six repos (IP assignment signed 2026-11-30), and every LICENSE says
-  "Copyright (c) 2026 Enamel Vault LLC" under MIT. Doko is a product name of Enamel Vault LLC,
+  "Copyright (c) 2026 Enamel Vault LLC" under Apache 2.0. Doko is a product name of Enamel Vault LLC,
   never the business itself: copyright, README footers and any seller name say "Enamel Vault
   LLC", or Doko would need an Ohio trade name filing. PRODUCT.md has the why.
 

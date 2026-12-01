@@ -3,7 +3,7 @@
 *A doko is the Nepali carrying basket. This one carries a stack of tools for Claude Code.*
 
 [![CI](https://github.com/aayushpokhrel1/doko-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/aayushpokhrel1/doko-stack/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 **Five tools that make Claude Code cheaper to run, better at remembering, reachable from a phone,
 sharper at design, and honest about what is in progress. One command installs the core of all
@@ -103,4 +103,4 @@ The installer ends by printing this list with your own paths filled in.
 
 ## License
 
-MIT
+Apache 2.0. Copyright © 2026 Enamel Vault LLC.
