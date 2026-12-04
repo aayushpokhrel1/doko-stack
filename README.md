@@ -17,8 +17,8 @@ that tool's own installer.
 
 | Tool | What it does |
 | --- | --- |
-| [delegation-pipeline](https://github.com/aayushpokhrel1/delegation-pipeline) | Hands file-edit work to free or cheap models with `delegate "<task>"`, including `--verify` and `--commit`, so Claude's tokens go to the thinking. Its `/orchestrate` skill routes each task of a plan to one of those workers or to a Claude subagent |
-| [knowledge-pipeline](https://github.com/aayushpokhrel1/knowledge-pipeline) | One Obsidian vault for everything worth keeping, maintained by Claude through the claude-obsidian plugin, plus Graphify for code. Ships `vault-note.py` (appends a note by file path, never through a shell) and the `project-scaffold` skill that sets up a project's standard docs |
+| [delegation-pipeline](https://github.com/aayushpokhrel1/delegation-pipeline) | Hands file-edit work to free or cheap models with `delegate "<task>"`, including `--verify` and `--commit`, so Claude's tokens go to the thinking. Its `/orchestrate` skill routes each task of a plan to one of those workers or to a Claude subagent. `delegate advise` recommends the orchestrator's own model and effort for the project's phase and the task, with evidence from past sessions |
+| [knowledge-pipeline](https://github.com/aayushpokhrel1/knowledge-pipeline) | One Obsidian vault for everything worth keeping, maintained by Claude through the claude-obsidian plugin, plus Graphify for code. Ships `vault-note.py` (appends a note by file path, never through a shell) the `project-scaffold` skill that sets up a project's standard docs, and `/update-docs`, the sweep that keeps them true |
 | [continuation-pipeline](https://github.com/aayushpokhrel1/continuation-pipeline) | Drive the Claude Code session on your workstation from your phone, over a private Tailscale network with no open ports. SSH and tmux for full control, or a mobile app bridge |
 | [Design-Pipeline](https://github.com/aayushpokhrel1/Design-Pipeline) | `/design-pipeline` critiques a frontend's look and feel, then fixes it by calling impeccable, Emil Kowalski's skills and ui-ux-pro-max. It can hand the edits to the delegation pipeline |
 | [wipboard](https://github.com/aayushpokhrel1/wipboard) | A board of every repo's work in progress, read out of git instead of typed in, so it cannot go stale about activity. On [PyPI](https://pypi.org/project/wipboard/) |
@@ -31,6 +31,9 @@ that tool's own installer.
   Design-Pipeline, any session   --- send lessons to -->  one vault (knowledge-pipeline)
 
   wipboard, continuation-pipeline --- read ------------->  your folder of repos
+
+  project-scaffold, /update-docs --- write ## Phase ---->  each repo's CLAUDE.md
+  delegate advise, wipboard       --- read ------------->  that ## Phase line
 ```
 
 - **Edits flow to the delegation pipeline.** Design-Pipeline and other skills hand well-specified
@@ -41,6 +44,10 @@ that tool's own installer.
 - **Two tools read your repos.** wipboard shows a row per repo, and Continuation lets you pick any
   of them from your phone. That is why the tools stay separate repos, side by side in one folder,
   not merged into one.
+- **A project's phase is declared once.** A `## Phase` line in the project's `CLAUDE.md`
+  (`building (since 2026-11-20): note`) is written by the scaffold and kept true by `/update-docs`.
+  `delegate advise` turns it into advice on the orchestrator's model and effort, and wipboard shows
+  it as the project's stage.
 
 ## Install
 

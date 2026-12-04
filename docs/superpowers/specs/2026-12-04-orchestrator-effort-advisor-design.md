@@ -1,6 +1,6 @@
 # Orchestrator effort advisor: design
 
-Status: design, brainstormed 2026-12-04, not yet planned. Spans three tools (delegation-pipeline,
+Status: design, brainstormed and planned 2026-12-04; being built in each tool's repo. Spans three tools (delegation-pipeline,
 knowledge-pipeline, wipboard), which is why it lives in doko-stack.
 
 ## Intent and why
