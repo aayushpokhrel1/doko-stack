@@ -94,8 +94,9 @@ if any tool failed, and the summary marks which.
 
 One block per tool: installed or failed, then what its full setup still needs.
 
-- **delegation-pipeline**: API keys for the paid backends (env vars or `~/.claude/delegate.config.json`),
-  and OmniRoute running (`npx omniroute`) for the free backend.
+- **delegation-pipeline**: a DeepSeek key for the default backend (`DEEPSEEK_API_KEY` or
+  `~/.claude/delegate.config.json`), and OmniRoute (`npx omniroute`) only if you opt into the free
+  backend.
 - **knowledge-pipeline**: its `setup.sh` / `setup.ps1` for Graphify, the claude-obsidian checkout and
   the vault (on Windows, WSL with POSIX metadata on the mount), plus Obsidian itself.
 - **continuation-pipeline**: Tailscale on the workstation and the phone, then its `setup.sh` (sudo)
