@@ -134,8 +134,8 @@ function Install-ContinuationPipeline([string] $Path) { }
 function Get-FullSetup([string] $Name, [string] $Path) {
   switch ($Name) {
     'delegation-pipeline' {
-      '    API keys for the paid backends (setx DEEPSEEK_API_KEY ... or ~/.claude/delegate.config.json),'
-      '    and OmniRoute running for the free backend: npx omniroute'
+      '    a DeepSeek key for the default backend (setx DEEPSEEK_API_KEY ... or ~/.claude/delegate.config.json);'
+      '    OmniRoute (npx omniroute) only if you opt into the free backend'
     }
     'knowledge-pipeline' {
       "    Graphify, claude-obsidian and the vault: & `"$Path\setup.ps1`" (needs WSL with metadata on the mount),"

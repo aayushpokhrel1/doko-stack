@@ -17,7 +17,7 @@ that tool's own installer.
 
 | Tool | What it does |
 | --- | --- |
-| [delegation-pipeline](https://github.com/aayushpokhrel1/delegation-pipeline) | Hands file-edit work to free or cheap models with `delegate "<task>"`, including `--verify` and `--commit`, so Claude's tokens go to the thinking. Its `/orchestrate` skill routes each task of a plan to one of those workers or to a Claude subagent. `delegate advise` recommends the orchestrator's own model and effort for the project's phase and the task, with evidence from past sessions |
+| [delegation-pipeline](https://github.com/aayushpokhrel1/delegation-pipeline) | Hands file-edit work to cheap models (DeepSeek by default) with `delegate "<task>"`, including `--verify` and `--commit`, so Claude's tokens go to the thinking. Its `/orchestrate` skill routes each task of a plan to one of those workers or to a Claude subagent. `delegate advise` recommends the orchestrator's own model and effort for the project's phase and the task, with evidence from past sessions |
 | [knowledge-pipeline](https://github.com/aayushpokhrel1/knowledge-pipeline) | One Obsidian vault for everything worth keeping, maintained by Claude through the claude-obsidian plugin, plus Graphify for code. Ships `vault-note.py` (appends a note by file path, never through a shell) the `project-scaffold` skill that sets up a project's standard docs, and `/update-docs`, the sweep that keeps them true |
 | [continuation-pipeline](https://github.com/aayushpokhrel1/continuation-pipeline) | Drive the Claude Code session on your workstation from your phone, over a private Tailscale network with no open ports. SSH and tmux for full control, or a mobile app bridge |
 | [Design-Pipeline](https://github.com/aayushpokhrel1/Design-Pipeline) | `/design-pipeline` critiques a frontend's look and feel, then fixes it by calling impeccable, Emil Kowalski's skills and ui-ux-pro-max. It can hand the edits to the delegation pipeline |
@@ -92,9 +92,9 @@ One tool failing does not stop the others; the summary marks it and the installe
 
 The installer ends by printing this list with your own paths filled in.
 
-- **delegation-pipeline**: API keys for the paid backends (environment variables or
-  `~/.claude/delegate.config.json`), and OmniRoute running (`npx omniroute`) for the free
-  backend.
+- **delegation-pipeline**: a DeepSeek API key for the default backend (`DEEPSEEK_API_KEY` or
+  `~/.claude/delegate.config.json`). OmniRoute (`npx omniroute`) only if you opt into the
+  `free` backend.
 - **knowledge-pipeline**: its `setup.sh` (Linux, macOS, WSL) or `setup.ps1` (Windows) installs
   Graphify, clones claude-obsidian and builds the vault. On Windows the vault is written from WSL
   and needs POSIX metadata on the mount; its README walks through it. Then install

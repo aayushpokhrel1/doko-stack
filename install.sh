@@ -91,8 +91,8 @@ install_continuation_pipeline() { :; }
 
 full_setup() {
   case "$1" in
-    delegation-pipeline) echo "    API keys for the paid backends (env vars or ~/.claude/delegate.config.json),"
-                         echo "    and OmniRoute running for the free backend: npx omniroute" ;;
+    delegation-pipeline) echo "    a DeepSeek key for the default backend (env DEEPSEEK_API_KEY or ~/.claude/delegate.config.json);"
+                         echo "    OmniRoute (npx omniroute) only if you opt into the free backend" ;;
     knowledge-pipeline)  echo "    Graphify, claude-obsidian and the vault: bash \"$2/setup.sh\" (Linux, macOS, WSL)"
                          echo "    or ./setup.ps1 on Windows (needs WSL with metadata on the mount). Then Obsidian: https://obsidian.md" ;;
     design-pipeline)     echo "    nothing if its dependency check above said ok on every line; each MISSING line names where to get that skill" ;;
