@@ -86,6 +86,31 @@ claim where it sits, and cross-check every number against reality rather than tr
   in each tool's own full setup, which the installer only names.
 - On Windows call `python`, not `python3`.
 
+## Ops briefs
+
+Implementation work can arrive as a numbered brief (`<id>-<slug>.md`) from the ops pack, which
+lives outside this repo. Aayush approves anything public or financial.
+
+1. Read the whole brief, including "Do not claim / do not build".
+2. Check the ops pack's `approved-claims.md` before writing any user-facing copy. If a claim is not
+   listed as approved, do not make it.
+3. Work on a branch named `ops/<brief-id>-<slug>`. One brief, one branch, one PR where possible.
+4. Meet every acceptance criterion, or report exactly which you could not and why.
+5. Run the verify commands above. Do not claim success without evidence.
+6. Put the brief ID in the commit message. Report back: status, commit/PR, deviations, follow-ups.
+7. Anything that changes public claims, pricing, privacy or data handling: stop and ask Aayush.
+
+Standing rules for Doko copy and code:
+
+- No invented metrics, users, testimonials, revenue or features. No secrets, EIN, bank or personal
+  data in code, briefs or commits.
+- Apache-2.0 everywhere. A CLA and trademark policy must land before any external contribution is
+  accepted.
+- Say plainly that delegated work sends task text and file contents to the worker's provider
+  (DeepSeek by default). Never hide or soften that data flow.
+- Never claim "one command installs everything" (it installs the safe core only), and never imply
+  Anthropic endorsement.
+
 ## graphify
 
 This repo has a knowledge graph in `graphify-out/` (gitignored, kept fresh by the global post-commit

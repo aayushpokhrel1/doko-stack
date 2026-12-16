@@ -108,6 +108,25 @@ The installer ends by printing this list with your own paths filled in.
 - **wipboard**: `wipboard init <folder>` to register your folder of repos, plus the tools folder
   (`tools/` by default) to see the five tools as rows. The phone Worker is optional.
 
+## Where your code goes
+
+No tool here has a server, an account or telemetry. The one that sends your code anywhere is
+delegation-pipeline: each delegated task sends the task text and the files the worker edits to the
+model provider you configured, **DeepSeek by default**. Do not delegate in a repository you would
+not send there. [SECURITY.md](https://github.com/aayushpokhrel1/.github/blob/main/SECURITY.md) has
+the per-tool table and delegation-pipeline's
+[PRIVACY.md](https://github.com/aayushpokhrel1/delegation-pipeline/blob/master/PRIVACY.md) the
+detail.
+
+## Contributing
+
+Contributions need a one-time [CLA](https://github.com/aayushpokhrel1/.github/blob/main/CLA.md)
+first; [CONTRIBUTING.md](https://github.com/aayushpokhrel1/.github/blob/main/CONTRIBUTING.md) says
+why and how. Report security issues privately, as
+[SECURITY.md](https://github.com/aayushpokhrel1/.github/blob/main/SECURITY.md) describes.
+
 ## License
 
-Apache 2.0. Copyright © 2026 Enamel Vault LLC.
+Apache 2.0. Copyright © 2026 Enamel Vault LLC. Doko and the tool names are trademarks of Enamel
+Vault LLC ([policy](https://github.com/aayushpokhrel1/.github/blob/main/TRADEMARKS.md)). Built for
+Claude Code; not made or endorsed by Anthropic.
