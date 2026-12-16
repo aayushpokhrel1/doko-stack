@@ -39,7 +39,10 @@ function Get-NormUrl([string] $Url) {
   $u = (($Url.Trim().ToLowerInvariant() -replace '/+$', '') -replace '\.git$', '') -replace ':', '/'
   $parts = $u -split '/'
   if ($parts.Count -lt 2) { return $u }
-  return $parts[-2] + '/' + $parts[-1]
+  # The tools moved from aayushpokhrel1 to enamelvault on 2026-12-16; checkouts cloned before then
+  # keep the old owner in their remote, so both owners compare equal or they would be cloned twice.
+  $owner = if ($parts[-2] -eq 'aayushpokhrel1') { 'enamelvault' } else { $parts[-2] }
+  return $owner + '/' + $parts[-1]
 }
 
 # Print the checkout in $Dir whose origin is $Url. Matched by remote, not folder name: local folder
@@ -89,7 +92,7 @@ function Install-Plugin([string] $Marketplace, [string] $Plugin) {
 
 function Install-DelegationPipeline([string] $Path) {
   Invoke-ToolScript (Join-Path $Path 'install.ps1')
-  Install-Plugin 'aayushpokhrel1/delegation-pipeline' 'delegation-pipeline'
+  Install-Plugin 'enamelvault/delegation-pipeline' 'delegation-pipeline'
 }
 
 # Dot-sourced inside the function: the file defines its own helpers, which must not leak into the
@@ -124,7 +127,7 @@ function Install-Wipboard([string] $Path) {
     & python -m pip install --user wipboard
     if ($LASTEXITCODE -ne 0) { throw 'pip could not install wipboard' }
   }
-  Install-Plugin 'aayushpokhrel1/wipboard' 'wipboard@wipboard'
+  Install-Plugin 'enamelvault/wipboard' 'wipboard@wipboard'
 }
 
 # Clone only. Its setup installs sshd and Tailscale and needs an elevated shell, so it is named in

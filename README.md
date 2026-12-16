@@ -2,7 +2,7 @@
 
 *A doko is the Nepali carrying basket. This one carries a stack of tools for Claude Code.*
 
-[![CI](https://github.com/aayushpokhrel1/doko-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/aayushpokhrel1/doko-stack/actions/workflows/ci.yml)
+[![CI](https://github.com/enamelvault/doko-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/enamelvault/doko-stack/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 **Five tools that make Claude Code cheaper to run, better at remembering, reachable from a phone,
@@ -17,11 +17,11 @@ that tool's own installer.
 
 | Tool | What it does |
 | --- | --- |
-| [delegation-pipeline](https://github.com/aayushpokhrel1/delegation-pipeline) | Hands file-edit work to cheap models (DeepSeek by default) with `delegate "<task>"`, including `--verify` and `--commit`, so Claude's tokens go to the thinking. Its `/orchestrate` skill routes each task of a plan to one of those workers or to a Claude subagent. `delegate advise` recommends the orchestrator's own model and effort for the project's phase and the task, with evidence from past sessions |
-| [knowledge-pipeline](https://github.com/aayushpokhrel1/knowledge-pipeline) | One Obsidian vault for everything worth keeping, maintained by Claude through the claude-obsidian plugin, plus Graphify for code. Ships `vault-note.py` (appends a note by file path, never through a shell) the `project-scaffold` skill that sets up a project's standard docs, and `/update-docs`, the sweep that keeps them true |
-| [continuation-pipeline](https://github.com/aayushpokhrel1/continuation-pipeline) | Drive the Claude Code session on your workstation from your phone, over a private Tailscale network with no open ports. SSH and tmux for full control, or a mobile app bridge |
-| [Design-Pipeline](https://github.com/aayushpokhrel1/Design-Pipeline) | `/design-pipeline` critiques a frontend's look and feel, then fixes it by calling impeccable, Emil Kowalski's skills and ui-ux-pro-max. It can hand the edits to the delegation pipeline |
-| [wipboard](https://github.com/aayushpokhrel1/wipboard) | A board of every repo's work in progress, read out of git instead of typed in, so it cannot go stale about activity. On [PyPI](https://pypi.org/project/wipboard/) |
+| [delegation-pipeline](https://github.com/enamelvault/delegation-pipeline) | Hands file-edit work to cheap models (DeepSeek by default) with `delegate "<task>"`, including `--verify` and `--commit`, so Claude's tokens go to the thinking. Its `/orchestrate` skill routes each task of a plan to one of those workers or to a Claude subagent. `delegate advise` recommends the orchestrator's own model and effort for the project's phase and the task, with evidence from past sessions |
+| [knowledge-pipeline](https://github.com/enamelvault/knowledge-pipeline) | One Obsidian vault for everything worth keeping, maintained by Claude through the claude-obsidian plugin, plus Graphify for code. Ships `vault-note.py` (appends a note by file path, never through a shell) the `project-scaffold` skill that sets up a project's standard docs, and `/update-docs`, the sweep that keeps them true |
+| [continuation-pipeline](https://github.com/enamelvault/continuation-pipeline) | Drive the Claude Code session on your workstation from your phone, over a private Tailscale network with no open ports. SSH and tmux for full control, or a mobile app bridge |
+| [Design-Pipeline](https://github.com/enamelvault/Design-Pipeline) | `/design-pipeline` critiques a frontend's look and feel, then fixes it by calling impeccable, Emil Kowalski's skills and ui-ux-pro-max. It can hand the edits to the delegation pipeline |
+| [wipboard](https://github.com/enamelvault/wipboard) | A board of every repo's work in progress, read out of git instead of typed in, so it cannot go stale about activity. On [PyPI](https://pypi.org/project/wipboard/) |
 
 ## How they connect
 
@@ -55,12 +55,12 @@ Needs git, Python 3.11+, and either [uv](https://docs.astral.sh/uv/) or pipx (pi
 resort). [Claude Code](https://claude.com/claude-code) on PATH adds the plugin halves.
 
 ```bash
-git clone https://github.com/aayushpokhrel1/doko-stack
+git clone https://github.com/enamelvault/doko-stack
 cd doko-stack && ./install.sh          # Linux, macOS, Git Bash
 ```
 
 ```powershell
-git clone https://github.com/aayushpokhrel1/doko-stack
+git clone https://github.com/enamelvault/doko-stack
 cd doko-stack; ./install.ps1           # Windows PowerShell
 ```
 
@@ -113,20 +113,20 @@ The installer ends by printing this list with your own paths filled in.
 No tool here has a server, an account or telemetry. The one that sends your code anywhere is
 delegation-pipeline: each delegated task sends the task text and the files the worker edits to the
 model provider you configured, **DeepSeek by default**. Do not delegate in a repository you would
-not send there. [SECURITY.md](https://github.com/aayushpokhrel1/.github/blob/main/SECURITY.md) has
+not send there. [SECURITY.md](https://github.com/enamelvault/.github/blob/main/SECURITY.md) has
 the per-tool table and delegation-pipeline's
-[PRIVACY.md](https://github.com/aayushpokhrel1/delegation-pipeline/blob/master/PRIVACY.md) the
+[PRIVACY.md](https://github.com/enamelvault/delegation-pipeline/blob/master/PRIVACY.md) the
 detail.
 
 ## Contributing
 
-Contributions need a one-time [CLA](https://github.com/aayushpokhrel1/.github/blob/main/CLA.md)
-first; [CONTRIBUTING.md](https://github.com/aayushpokhrel1/.github/blob/main/CONTRIBUTING.md) says
+Contributions need a one-time [CLA](https://github.com/enamelvault/.github/blob/main/CLA.md)
+first; [CONTRIBUTING.md](https://github.com/enamelvault/.github/blob/main/CONTRIBUTING.md) says
 why and how. Report security issues privately, as
-[SECURITY.md](https://github.com/aayushpokhrel1/.github/blob/main/SECURITY.md) describes.
+[SECURITY.md](https://github.com/enamelvault/.github/blob/main/SECURITY.md) describes.
 
 ## License
 
 Apache 2.0. Copyright © 2026 Enamel Vault LLC. Doko and the tool names are trademarks of Enamel
-Vault LLC ([policy](https://github.com/aayushpokhrel1/.github/blob/main/TRADEMARKS.md)). Built for
+Vault LLC ([policy](https://github.com/enamelvault/.github/blob/main/TRADEMARKS.md)). Built for
 Claude Code; not made or endorsed by Anthropic.
