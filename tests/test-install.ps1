@@ -46,7 +46,7 @@ function Invoke-Installer($logFile) {
 try {
   # An existing checkout under a folder name that is not the repo name, with a remote spelled
   # differently. The installer must reuse it, not clone a second copy.
-  git clone -q https://github.com/aayushpokhrel1/delegation-pipeline (Join-Path $Dir 'Delegation Pipeline')
+  git clone -q https://github.com/enamelvault/delegation-pipeline (Join-Path $Dir 'Delegation Pipeline')
   # SSH form, capitalised: how someone who cloned over SSH has it. Its pull fails in the sandbox (no
   # key), which must only warn.
   git -C (Join-Path $Dir 'Delegation Pipeline') remote set-url origin git@github.com:AayushPokhrel1/Delegation-Pipeline.git
@@ -82,7 +82,7 @@ try {
 
   # One broken tool: reported, the rest still run, and the exit code says so.
   $tools = Join-Path $Sandbox 'tools.txt'
-  "bogus https://github.com/aayushpokhrel1/does-not-exist.git`ncontinuation-pipeline https://github.com/aayushpokhrel1/continuation-pipeline.git" |
+  "bogus https://github.com/aayushpokhrel1/does-not-exist.git`ncontinuation-pipeline https://github.com/enamelvault/continuation-pipeline.git" |
     Set-Content -Path $tools -Encoding ascii
   $env:CCS_TOOLS_FILE = $tools
   $env:GIT_TERMINAL_PROMPT = '0'
@@ -97,7 +97,7 @@ try {
   $stack = Join-Path $Sandbox 'stack'
   New-Item -ItemType Directory -Force -Path $stack | Out-Null
   Copy-Item (Join-Path $Root 'install.ps1') $stack
-  'continuation-pipeline https://github.com/aayushpokhrel1/continuation-pipeline.git' | Set-Content -Path (Join-Path $stack 'tools.txt') -Encoding ascii
+  'continuation-pipeline https://github.com/enamelvault/continuation-pipeline.git' | Set-Content -Path (Join-Path $stack 'tools.txt') -Encoding ascii
   $env:CCS_TOOLS_FILE = $null
   & $shell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $stack 'install.ps1') *> (Join-Path $Sandbox 'default.log')
   Check 'default Dir is tools\ in the repo' { Test-Path (Join-Path $stack 'tools\continuation-pipeline\.git') }

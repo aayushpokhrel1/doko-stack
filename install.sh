@@ -24,9 +24,11 @@ warn() { printf ' warning: %s\n' "$*"; }
 
 # Remotes are compared as lowercase "owner/repo", because the same repo is spelled several ways:
 # https or SSH (git@github.com:owner/repo), with or without .git or a trailing /, any case.
+# The tools moved from aayushpokhrel1 to enamelvault on 2026-12-16; checkouts cloned before then
+# keep the old owner in their remote, so both owners compare equal or they would be cloned twice.
 norm() {
   printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -e 's#/*$##' -e 's#\.git$##' -e 's#:#/#g' |
-    awk -F/ '{ print $(NF-1) "/" $NF }'
+    awk -F/ '{ print $(NF-1) "/" $NF }' | sed 's#^aayushpokhrel1/#enamelvault/#'
 }
 
 # Print the checkout in $1 whose origin is $2. Matched by remote, not folder name: local folder
@@ -58,7 +60,7 @@ plugin() {
 
 install_delegation_pipeline() {
   bash "$1/install.sh" || return 1
-  plugin aayushpokhrel1/delegation-pipeline delegation-pipeline
+  plugin enamelvault/delegation-pipeline delegation-pipeline
 }
 
 # Sourced in a subshell: the file defines link_or_copy/say/warn, which must not leak into the
@@ -83,7 +85,7 @@ install_wipboard() {
     [ -n "$py" ] || { warn "no uv, pipx or working python; install uv, then re-run"; return 1; }
     "$py" -m pip install --user wipboard || return 1
   fi
-  plugin aayushpokhrel1/wipboard wipboard@wipboard
+  plugin enamelvault/wipboard wipboard@wipboard
 }
 
 # Clone only. Its setup installs sshd and Tailscale and needs sudo, so it is named, not run.

@@ -30,7 +30,7 @@ check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails
 
 # An existing checkout under a folder name that is not the repo name, with a remote spelled
 # differently. The installer must reuse it, not clone a second copy.
-git clone -q https://github.com/aayushpokhrel1/delegation-pipeline "$DIR/Delegation Pipeline"
+git clone -q https://github.com/enamelvault/delegation-pipeline "$DIR/Delegation Pipeline"
 # SSH form, capitalised: how someone who cloned over SSH has it. Its pull fails in the sandbox (no
 # key), which must only warn.
 git -C "$DIR/Delegation Pipeline" remote set-url origin git@github.com:AayushPokhrel1/Delegation-Pipeline.git
@@ -57,7 +57,7 @@ check "summary names full setup" "grep -q 'Full setup' '$SANDBOX/run2.log'"
 check "no duplicate plugin hint"  "! grep -q 'install the plugin:' '$SANDBOX/run2.log'"
 
 # One broken tool: reported, the rest still run, and the exit code says so.
-printf 'bogus https://github.com/aayushpokhrel1/does-not-exist.git\ncontinuation-pipeline https://github.com/aayushpokhrel1/continuation-pipeline.git\n' > "$SANDBOX/tools.txt"
+printf 'bogus https://github.com/aayushpokhrel1/does-not-exist.git\ncontinuation-pipeline https://github.com/enamelvault/continuation-pipeline.git\n' > "$SANDBOX/tools.txt"
 CCS_TOOLS_FILE="$SANDBOX/tools.txt" GIT_TERMINAL_PROMPT=0 bash "$ROOT/install.sh" "$DIR" > "$SANDBOX/bad.log" 2>&1
 code=$?
 check "a failed tool exits non-zero" "[ $code -ne 0 ]"
@@ -68,7 +68,7 @@ check "the others still ran"         "grep -q 'ok *continuation-pipeline' '$SAND
 # this never touches the real checkout's tools/.
 mkdir -p "$SANDBOX/stack"
 cp "$ROOT/install.sh" "$SANDBOX/stack/"
-printf 'continuation-pipeline https://github.com/aayushpokhrel1/continuation-pipeline.git\n' > "$SANDBOX/stack/tools.txt"
+printf 'continuation-pipeline https://github.com/enamelvault/continuation-pipeline.git\n' > "$SANDBOX/stack/tools.txt"
 bash "$SANDBOX/stack/install.sh" > "$SANDBOX/default.log" 2>&1
 check "default DIR is tools/ in the repo" "[ -d '$SANDBOX/stack/tools/continuation-pipeline/.git' ]"
 

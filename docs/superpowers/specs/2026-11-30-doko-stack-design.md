@@ -76,10 +76,10 @@ For each tool:
 
 | Tool | What the installer runs | What lands |
 | --- | --- | --- |
-| delegation-pipeline | its `install.sh` / `install.ps1`; then, if `claude` is on PATH, `claude plugin marketplace add aayushpokhrel1/delegation-pipeline` (skipped when `claude plugin marketplace list` already has it) and `claude plugin install delegation-pipeline` | `~/.claude/bin/delegate`, `~/.claude/delegate.config.json`, and the `/delegate` and `/orchestrate` plugin |
+| delegation-pipeline | its `install.sh` / `install.ps1`; then, if `claude` is on PATH, `claude plugin marketplace add enamelvault/delegation-pipeline` (skipped when `claude plugin marketplace list` already has it) and `claude plugin install delegation-pipeline` | `~/.claude/bin/delegate`, `~/.claude/delegate.config.json`, and the `/delegate` and `/orchestrate` plugin |
 | knowledge-pipeline | sources `scripts/install-scaffold.sh` and calls `install_project_scaffold` (PowerShell: dot-sources `scripts/install-scaffold.ps1` and calls `Install-ProjectScaffold`) | the `project-scaffold` skill and command, `~/.claude/bin/vault-note.py`, `~/.claude/project-scaffold.config.json` |
 | design-pipeline | its `scripts/install.sh` / `scripts/install.ps1` | the `design-pipeline` skill linked into `~/.claude/skills/`, plus its dependency report |
-| wipboard | `uv tool install wipboard`, else `pipx install wipboard`, else `python -m pip install --user wipboard`; then, if `claude` is on PATH, `claude plugin marketplace add aayushpokhrel1/wipboard` (skipped when already registered) and `claude plugin install wipboard@wipboard` | the `wipboard` command and the `/wipboard` plugin |
+| wipboard | `uv tool install wipboard`, else `pipx install wipboard`, else `python -m pip install --user wipboard`; then, if `claude` is on PATH, `claude plugin marketplace add enamelvault/wipboard` (skipped when already registered) and `claude plugin install wipboard@wipboard` | the `wipboard` command and the `/wipboard` plugin |
 | continuation-pipeline | clone or pull only | the checkout; its setup is named in the summary, not run |
 
 Both installers set `DOKO_STACK=1` for the run. delegation-pipeline's own installer reads it and
