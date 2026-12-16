@@ -130,3 +130,4 @@ why and how. Report security issues privately, as
 Apache 2.0. Copyright © 2026 Enamel Vault LLC. Doko and the tool names are trademarks of Enamel
 Vault LLC ([policy](https://github.com/enamelvault/.github/blob/main/TRADEMARKS.md)). Built for
 Claude Code; not made or endorsed by Anthropic.
+
